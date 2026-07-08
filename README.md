@@ -1,43 +1,147 @@
-# AI Resume Screening & Skill Matching System
+# 🚀 AI Resume Screening & Skill Matching System
 
-An advanced, production-ready, recruiter-grade recruitment screening assistant that automates resume parsing, analyzes candidates against Job Descriptions, and calculates Applicant Tracking System (ATS) compatibility scores. Built with a full-stack architecture using **React, TypeScript, Express, and Tailwind CSS v4**, backed by the modern **Gemini 3.5 API**.
+<p align="center">
 
----
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge\&logo=typescript)
+![Express](https://img.shields.io/badge/Express-Node.js-000000?style=for-the-badge\&logo=express)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38BDF8?style=for-the-badge\&logo=tailwindcss)
+![Gemini](https://img.shields.io/badge/Gemini-3.5-4285F4?style=for-the-badge\&logo=google)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
-## 🚀 Key Features
+</p>
 
-### 1. **Robust Resume Information Extraction**
-- **Multilingual parsing:** Supports `.pdf`, `.docx`, and `.txt` files.
-- Extracts name, email, phone number, professional links (LinkedIn, GitHub, Portfolio), technical/soft skills, education timeline, work history, achievements, and languages spoken.
-
-### 2. **Job Description & Skill Profiling**
-- Users can paste/add new job profiles.
-- Gemini automatically structures experience thresholds and essential keywords to evaluate candidates.
-
-### 3. **Semantic ATS Compatibility Calculation**
-- Evaluates candidate suitability across five critical parameters:
-  - **Skills Match (35%)**: Dynamic keyword synonym mapping.
-  - **Experience Relevance (25%)**: Reviewing titles and durations.
-  - **Education Level (15%)**: Alignment of degrees and fields.
-  - **Keyword Match (15%)**: Scanning essential technical jargon.
-  - **Resume Formatting (10%)**: Information presence and structural clarity.
-
-### 4. **AI Recommendations & Interview Coaching**
-- Actionable tips to improve formatting and contents.
-- Suggestions for certifications and specific coding/engineering projects to bridge skill gaps.
-- Tailored interview questions with preparation hints based on the gaps in the candidate's CV!
-
-### 5. **Side-by-Side Candidate Comparison**
-- Compare up to 4 candidates side-by-side to rank credentials, scores, and qualifications instantly.
-
-### 6. **Dashboard & Export Analytics**
-- Real-time metrics widgets (average score, highest match, lowest match, total resumes).
-- Beautiful analytical charts using **Recharts**.
-- One-click PDF print-outs and structured JSON report exports.
+<p align="center">
+<b>An AI-powered recruitment assistant that automatically parses resumes, matches candidates against Job Descriptions, calculates ATS compatibility scores, and generates recruiter-level insights using Gemini AI.</b>
+</p>
 
 ---
 
-## 🛠️ Architecture & Core Components
+# ✨ Live Dashboard Preview
+
+<p align="center">
+
+<img width="100%" alt="AI Resume Screening Dashboard" src="https://github.com/user-attachments/assets/940d89a8-efa5-4dec-91df-dd26ef2e1378"/>
+
+</p>
+
+---
+
+# 🎥 Demo
+
+> Replace these with your own GIFs or demo video.
+
+<p align="center">
+
+<img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif" width="800">
+
+</p>
+
+---
+
+# 🌟 Features
+
+## 📄 Intelligent Resume Parsing
+
+Supports
+
+* PDF
+* DOCX
+* TXT
+
+Extracts
+
+* 👤 Candidate Name
+* 📧 Email
+* 📱 Phone Number
+* 🌐 LinkedIn
+* 💻 GitHub
+* 🌍 Portfolio
+* 🧠 Technical Skills
+* 🤝 Soft Skills
+* 🎓 Education
+* 💼 Experience
+* 🏆 Achievements
+* 🌎 Languages
+
+---
+
+## 🎯 Smart Job Description Analysis
+
+Paste any Job Description and Gemini automatically extracts
+
+* Required Skills
+* Preferred Skills
+* Experience Level
+* Important Keywords
+* Education Requirements
+* Role Summary
+
+---
+
+## 📊 ATS Compatibility Score
+
+Your resume is evaluated across five weighted parameters.
+
+| Category             | Weight  |
+| -------------------- | ------- |
+| 🧠 Skills Match      | **35%** |
+| 💼 Experience        | **25%** |
+| 🎓 Education         | **15%** |
+| 🔍 Keyword Match     | **15%** |
+| 📄 Resume Formatting | **10%** |
+
+---
+
+## 🤖 AI Resume Improvement
+
+Receive personalized suggestions like
+
+✅ Missing Skills
+
+✅ Missing Keywords
+
+✅ Better Resume Formatting
+
+✅ Recommended Certifications
+
+✅ Suggested Projects
+
+✅ Interview Preparation Questions
+
+---
+
+## 👥 Compare Multiple Candidates
+
+Compare up to **4 candidates** side-by-side.
+
+Includes
+
+* ATS Score
+* Skills
+* Experience
+* Education
+* Missing Keywords
+* Recommendation
+* Recruiter Ranking
+
+---
+
+## 📈 Analytics Dashboard
+
+Beautiful recruiter dashboard featuring
+
+* 📊 Average ATS Score
+* 🥇 Highest Match
+* 📉 Lowest Match
+* 📁 Total Resumes
+* 📈 Interactive Charts
+* 📄 Export PDF
+* 📦 Export JSON
+
+---
+
+# 🏗 Architecture
 
 ```text
                                Recruiter / Student
@@ -53,46 +157,131 @@ An advanced, production-ready, recruiter-grade recruitment screening assistant t
        ┌───────────────────────────────┼────────────────────────────────┐
        │                               │                                │
        ▼                               ▼                                ▼
- File Parser                     Local File DB                    Gemini 3.5 API
- (pdf-parse / mammoth)           (SQLite simulated resumes.json)  (Structured Schema JSON)
+ File Parser                     Local Database                  Gemini 3.5 API
+(pdf-parse/mammoth)            SQLite / JSON Storage          Structured JSON Output
 ```
 
-- **/src/types.ts**: Shared TypeScript type schemas.
-- **/server.ts**: API router handling files, local DB operations, and Gemini interactions.
-- **/src/App.tsx**: State orchestrator, drag-and-drop uploader, search bars, and tab navigators.
-- **/src/components/CandidateDetailsModal.tsx**: Displays radar metrics, skills lists, tailored coaching advice, and parsed timelines.
-- **/src/components/SideBySideCompare.tsx**: Columns comparison matrix.
-- **/src/components/DashboardStats.tsx**: Real-time KPI cards and Recharts charts.
-- **/src/components/SettingsPanel.tsx**: Diagnostics and ATS knowledge guide.
+---
+
+# 📂 Project Structure
+
+```text
+src/
+│
+├── components/
+│   ├── DashboardStats.tsx
+│   ├── CandidateDetailsModal.tsx
+│   ├── SideBySideCompare.tsx
+│   ├── SettingsPanel.tsx
+│
+├── App.tsx
+├── types.ts
+│
+server.ts
+```
 
 ---
 
-## 🚀 Installation & Running
+# ⚙ Tech Stack
 
-1. **Configure Secrets**:
-   Provide your **GEMINI_API_KEY** in the Secrets panel in Google AI Studio.
-
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Run Development Server**:
-   ```bash
-   npm run dev
-   ```
-
-4. **Production Build & Launch**:
-   ```bash
-   npm run build
-   npm run start
-   ```
+| Frontend        | Backend  | AI                | Database      |
+| --------------- | -------- | ----------------- | ------------- |
+| React 19        | Express  | Gemini 3.5        | SQLite / JSON |
+| TypeScript      | Node.js  | Google AI         | Local Storage |
+| Tailwind CSS v4 | REST API | Structured Output |               |
 
 ---
 
-## 📖 ATS Evaluation Guide
-Our screening scoring strictly avoids rigid text string-matching:
-1. **Semantic Matching**: If a resume says *ReactJS* and the job description asks for *React.js*, Gemini matches them seamlessly.
-2. **Weighted Calculations**: Ensures a highly qualified junior developer does not get filtered out of junior roles simply because they lack 10+ years of experience.
-3. **Keyword Enrichment**: Recommends high-priority technical terms the applicant can add to clear automated corporate filters.
-#
+# 🚀 Installation
+
+```bash
+npm install
+```
+
+Add your Gemini API Key.
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+Run development server
+
+```bash
+npm run dev
+```
+
+Production
+
+```bash
+npm run build
+npm run start
+```
+
+---
+
+# 📖 ATS Evaluation Logic
+
+Instead of simple keyword matching, the system performs semantic evaluation.
+
+### ✔ Semantic Matching
+
+```
+React.js
+ReactJS
+React
+
+↓
+
+Recognized as the same technology
+```
+
+### ✔ Weighted ATS Score
+
+```
+Skills            35%
+Experience        25%
+Education         15%
+Keywords          15%
+Formatting        10%
+```
+
+### ✔ AI Suggestions
+
+* Resume Improvements
+* Missing Skills
+* Missing Keywords
+* Certification Recommendations
+* Interview Questions
+* Project Suggestions
+
+---
+
+# ⭐ Why This Project?
+
+✅ Production Ready
+
+✅ Recruiter Friendly
+
+✅ AI Powered
+
+✅ Semantic ATS Matching
+
+✅ Beautiful Dashboard
+
+✅ Export Reports
+
+✅ Candidate Comparison
+
+✅ Responsive UI
+
+---
+
+# ❤️ If you like this project
+
+Give it a ⭐ on GitHub and support future AI projects.
+
+<p align="center">
+
+**Built with ❤️ using React, TypeScript, Express, Tailwind CSS v4 & Gemini AI**
+
+</p>
