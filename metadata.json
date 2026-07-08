@@ -1,0 +1,6 @@
+{
+  "name": "AI Resume Screening & Skill Matching System",
+  "description": "A production-ready ATS and Skill Matching assistant that extracts resume text, calculates scores, identifies missing skills, and provides AI-powered recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
